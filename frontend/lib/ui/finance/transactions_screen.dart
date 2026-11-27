@@ -12,6 +12,7 @@ import '../common/money.dart';
 import '../common/page_frames.dart';
 import 'finance_dialogs.dart';
 import 'finance_settings.dart';
+import 'statement_dialog.dart';
 import 'wallet_scope.dart';
 import '../common/app_theme.dart';
 
@@ -191,6 +192,12 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen>
           tooltip: 'finance.to_cash'.tr(),
           icon: const Icon(AppIcons.arrowLeftRight),
           onPressed: () => _openDialog(const TransferDialog()),
+        ),
+        IconButton(
+          key: const ValueKey('transactions.statement'),
+          tooltip: 'statement.title'.tr(),
+          icon: const Icon(AppIcons.fileSpreadsheet),
+          onPressed: () => showStatementDialog(aContext, aScope: _scope, aFrom: _from, aTo: _to),
         ),
         IconButton(
           key: const ValueKey('transactions.settings'),

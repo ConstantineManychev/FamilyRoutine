@@ -3,6 +3,7 @@ pub mod energy;
 pub mod nutrition;
 pub mod planner;
 pub mod progression;
+pub mod statement;
 pub mod stock;
 pub mod study;
 pub mod training_schedule;

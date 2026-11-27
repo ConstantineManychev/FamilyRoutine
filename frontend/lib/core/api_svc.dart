@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:dio/dio.dart';
 
 import '../domain/models.dart';
@@ -380,6 +382,29 @@ class ApiSvc
       if (aQuery != null && aQuery.trim().isNotEmpty) 'q': aQuery.trim(),
     });
     return TxPage.fromJson(res.data as Map<String, dynamic>);
+  }
+
+  Future<Uint8List> downloadStatement({
+    required DateTime aFrom,
+    required DateTime aTo,
+    required Map<String, String> aLabels,
+    String? aAccountId,
+    String? aOwnerId,
+  }) async
+  {
+    final res = await _dio.post<List<int>>(
+      '/api/finance/statement',
+      data: {
+        'from': aFrom.toUtc().toIso8601String(),
+        'to': aTo.toUtc().toIso8601String(),
+        'tz': deviceTimeZone(),
+        if (aAccountId != null) 'account_id': aAccountId,
+        if (aOwnerId != null) 'owner_id': aOwnerId,
+        'labels': aLabels,
+      },
+      options: Options(responseType: ResponseType.bytes, receiveTimeout: const Duration(seconds: 90)),
+    );
+    return Uint8List.fromList(res.data ?? const []);
   }
 
   Future<TxDto> createTransaction(String aAccountId, double aAmount, DateTime aTs, String? aNote) async

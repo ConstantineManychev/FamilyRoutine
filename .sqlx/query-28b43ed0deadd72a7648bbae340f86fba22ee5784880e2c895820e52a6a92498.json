@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            SELECT a.name\n            FROM accounts a\n            JOIN account_viewers v ON v.account_id = a.id AND v.viewer_id = $2\n            WHERE a.id = $1\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "name",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "28b43ed0deadd72a7648bbae340f86fba22ee5784880e2c895820e52a6a92498"
+}

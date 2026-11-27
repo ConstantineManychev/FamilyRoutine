@@ -14,8 +14,8 @@ use crate::api::{
     ai_handlers, auth_handlers, balance_handlers, bank_handlers, catalog_handlers, dashboard_handlers, energy_handlers,
     ex_handlers, fam_handlers, geo_handlers, item_handlers, notify_handlers, nutrition_handlers, place_handlers,
     planner_handlers, product_cat_handlers, profile_handlers, receipt_handlers, recognize_handlers, routine_handlers,
-    stats_handlers, stock_handlers, study_handlers, training_handlers, tx_handlers, user_handlers, wallet_handlers,
-    well_known_handlers, work_handlers,
+    statement_handlers, stats_handlers, stock_handlers, study_handlers, training_handlers, tx_handlers, user_handlers,
+    wallet_handlers, well_known_handlers, work_handlers,
 };
 use crate::domain::errors::ApiError;
 use crate::security::session::CSRF_HEADER;
@@ -349,6 +349,7 @@ pub fn build_router(a_state: AppState) -> Router
         )
         .route("/stats/cashflow", get(stats_handlers::cashflow))
         .route("/stats/categories", get(stats_handlers::categories))
+        .route("/finance/statement", post(statement_handlers::finance_statement))
         .route(
             "/wallets",
             get(wallet_handlers::list_wallets).post(wallet_handlers::create_wallet),

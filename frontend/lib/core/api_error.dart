@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:dio/dio.dart';
 
 class ApiException implements Exception
@@ -21,7 +23,7 @@ class ApiException implements Exception
     if (aError is DioException)
     {
       final response = aError.response;
-      final data = response?.data;
+      final data = _decoded(response?.data);
 
       if (data is Map && data['code'] is String)
       {
@@ -41,6 +43,22 @@ class ApiException implements Exception
     }
 
     return const ApiException(code: unknownCode);
+  }
+
+  static Object? _decoded(Object? aData)
+  {
+    if (aData is! List<int>)
+    {
+      return aData;
+    }
+    try
+    {
+      return jsonDecode(utf8.decode(aData));
+    }
+    catch (_)
+    {
+      return null;
+    }
   }
 
   bool get isUnauthenticated => statusCode == 401;

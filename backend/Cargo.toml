@@ -41,8 +41,10 @@ base64 = "0.22"
 uuid = { version = "1.7", features = ["v4", "serde"] }
 chrono = { version = "0.4", features = ["serde"] }
 time = "0.3"
+rust_xlsxwriter = { version = "0.104", features = ["chrono", "rust_decimal"] }
 
 [dev-dependencies]
 tower = { version = "0.4", features = ["util"] }
 http-body-util = "0.1"
 rsa = { version = "0.9", features = ["pem"] }
+calamine = "0.38"

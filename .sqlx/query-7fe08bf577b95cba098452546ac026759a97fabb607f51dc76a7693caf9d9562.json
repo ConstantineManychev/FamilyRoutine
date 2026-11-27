@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT u.first_name || ' ' || u.last_name AS \"name!\"\n        FROM users u\n        WHERE u.id = $1\n          AND (u.id = $2 OR EXISTS (\n              SELECT 1 FROM accounts a\n              JOIN account_viewers v ON v.account_id = a.id AND v.viewer_id = $2\n              WHERE a.user_id = u.id\n          ))\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "name!",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "7fe08bf577b95cba098452546ac026759a97fabb607f51dc76a7693caf9d9562"
+}

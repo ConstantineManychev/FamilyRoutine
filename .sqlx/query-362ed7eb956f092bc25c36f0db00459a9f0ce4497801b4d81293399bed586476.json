@@ -1,0 +1,47 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT r.id, r.receipt_ts, c.code AS curr_code, r.discount,\n               COALESCE(\n                   r.merchant_name,\n                   m.name,\n                   CASE WHEN can_see_scoped(p.owner_id, p.family_id, $2) THEN p.name END\n               ) AS store\n        FROM receipts r\n        JOIN currencies c ON c.id = r.curr_id\n        LEFT JOIN merchants m ON m.id = r.merchant_id\n        LEFT JOIN places p ON p.id = r.place_id\n        WHERE r.id = ANY($1)\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "receipt_ts",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 2,
+        "name": "curr_code",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 3,
+        "name": "discount",
+        "type_info": "Numeric"
+      },
+      {
+        "ordinal": 4,
+        "name": "store",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "UuidArray",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      null
+    ]
+  },
+  "hash": "362ed7eb956f092bc25c36f0db00459a9f0ce4497801b4d81293399bed586476"
+}

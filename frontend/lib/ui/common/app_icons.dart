@@ -43,10 +43,12 @@ abstract final class AppIcons
   static const IconData creditCard = IconData(0xe0aa, fontFamily: _family);
   static const IconData crown = IconData(0xe1d6, fontFamily: _family);
   static const IconData doorOpen = IconData(0xe3d6, fontFamily: _family);
+  static const IconData download = IconData(0xe0b2, fontFamily: _family);
   static const IconData dumbbell = IconData(0xe3a1, fontFamily: _family);
   static const IconData edit = IconData(0xe172, fontFamily: _family);
   static const IconData eye = IconData(0xe0ba, fontFamily: _family);
   static const IconData eyeOff = IconData(0xe0bb, fontFamily: _family);
+  static const IconData fileSpreadsheet = IconData(0xe326, fontFamily: _family);
   static const IconData flame = IconData(0xe0d2, fontFamily: _family);
   static const IconData folderTree = IconData(0xe33c, fontFamily: _family);
   static const IconData fuel = IconData(0xe2af, fontFamily: _family);
