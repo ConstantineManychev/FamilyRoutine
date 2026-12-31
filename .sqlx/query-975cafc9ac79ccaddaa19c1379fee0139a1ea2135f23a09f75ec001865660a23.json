@@ -1,0 +1,30 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT e.id AS \"first!\", r.id AS \"second!\"\n        FROM transactions r\n        JOIN accounts a ON a.id = r.account_id AND a.user_id = $1\n        JOIN transactions e\n          ON e.account_id = r.account_id\n         AND e.amount = -r.amount\n         AND e.tx_ts BETWEEN r.tx_ts - make_interval(days => $2) AND r.tx_ts\n        WHERE r.source = 'bank' AND r.amount > 0 AND r.description ILIKE $3\n          AND e.source = 'bank'\n          AND r.reversal_id IS NULL AND r.transfer_id IS NULL AND r.receipt_id IS NULL\n          AND e.reversal_id IS NULL AND e.transfer_id IS NULL\n        ORDER BY\n            position(lower(COALESCE(e.description, e.counterparty, '')) IN lower(r.description)) = 0,\n            r.tx_ts - e.tx_ts,\n            r.tx_ts,\n            r.id,\n            e.id\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "first!",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "second!",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Int4",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "975cafc9ac79ccaddaa19c1379fee0139a1ea2135f23a09f75ec001865660a23"
+}

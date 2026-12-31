@@ -395,10 +395,11 @@ class TxTile extends StatelessWidget
       else
         categoryLabel(tx.category),
       if (tx.isPending) 'finance.pending'.tr(),
+      if (tx.isCancelled) 'finance.cancelled'.tr(),
       if (tx.balanceDocId != null) 'balance.tx_marker'.tr(),
     ].join(' · ');
 
-    final amountColor = tx.isTransfer
+    final amountColor = tx.isTransfer || tx.isCancelled
         ? aContext.palette.inkMuted
         : tx.amount > 0
             ? aContext.palette.positive
@@ -440,7 +441,12 @@ class TxTile extends StatelessWidget
                 )
               : Text(
                   formatMoney(aContext, tx.amount, tx.currCode, aIsSigned: true),
-                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: amountColor),
+                  style: TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w600,
+                    color: amountColor,
+                    decoration: tx.isCancelled ? TextDecoration.lineThrough : null,
+                  ),
                 )),
     );
 

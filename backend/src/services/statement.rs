@@ -60,6 +60,8 @@ const DEFAULT_LABELS: &[(&str, &str)] = &[
     ("type_expense", "Expense"),
     ("type_transfer_in", "Transfer in"),
     ("type_transfer_out", "Transfer out"),
+    ("type_cancelled_expense", "Cancelled expense"),
+    ("type_cancellation", "Cancellation"),
     ("pending", "pending"),
     ("discount", "Discount"),
     ("receipt_total", "Receipt total"),
@@ -157,6 +159,7 @@ pub struct StatementTx
     pub title: Option<String>,
     pub note: Option<String>,
     pub is_pending: bool,
+    pub is_cancelled: bool,
     pub transfer_id: Option<Uuid>,
     pub peer_wallet: Option<String>,
     pub peer_amount: Option<Decimal>,
@@ -355,6 +358,18 @@ fn write_header_row(
 
 fn tx_type(a_tx: &StatementTx, a_labels: &Labels) -> String
 {
+    if a_tx.is_cancelled
+    {
+        let key = if a_tx.is_income()
+        {
+            "type_cancellation"
+        }
+        else
+        {
+            "type_cancelled_expense"
+        };
+        return a_labels.get(key).to_string();
+    }
     let key = match (a_tx.transfer_id.is_some(), a_tx.is_income())
     {
         (true, true) => "type_transfer_in",
@@ -451,7 +466,7 @@ fn write_statement_sheet(
     let mut shown: HashSet<Uuid> = HashSet::new();
     for tx in &a_statement.txs
     {
-        let (text, money, date) = if tx.transfer_id.is_some()
+        let (text, money, date) = if tx.transfer_id.is_some() || tx.is_cancelled
         {
             (
                 &a_formats.transfer.text,
@@ -739,7 +754,7 @@ fn write_totals_sheet(
     )?;
     let mut wallets: BTreeMap<(String, String), WalletSums> = BTreeMap::new();
     let mut categories: BTreeMap<(String, String), (Decimal, Decimal)> = BTreeMap::new();
-    for tx in &a_statement.txs
+    for tx in a_statement.txs.iter().filter(|tx| !tx.is_cancelled)
     {
         wallets
             .entry((tx.wallet.clone(), tx.curr_code.clone()))

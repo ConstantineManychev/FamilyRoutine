@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE receipts SET is_bank_match_blocked = TRUE\n        WHERE id = $1 AND EXISTS (\n            SELECT 1 FROM transactions t\n            WHERE t.receipt_id = $1 AND t.source <> 'receipt_cash' AND NOT (t.id = ANY($2))\n        )\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "UuidArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "3ff7905cb5cda02df8de54ea95868578f55d9c2986486da219a8cce1abe26b4f"
+}

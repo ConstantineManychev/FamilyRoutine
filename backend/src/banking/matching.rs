@@ -41,6 +41,7 @@ pub async fn match_transfers(a_db: &PgPool, a_user_id: Uuid) -> Result<u64, ApiE
               AND NOT t.is_match_blocked
               AND NOT t.is_pending
               AND t.source <> 'receipt_cash'
+              AND t.reversal_id IS NULL
         ),
         pairs AS (
             SELECT
@@ -113,29 +114,6 @@ pub async fn match_transfers(a_db: &PgPool, a_user_id: Uuid) -> Result<u64, ApiE
 
     tx.commit().await?;
     Ok(out_ids.len() as u64)
-}
-
-pub async fn match_all(a_db: &PgPool) -> Result<u64, ApiError>
-{
-    let users = sqlx::query_scalar!(
-        r#"
-        SELECT a.user_id AS "user_id!"
-        FROM accounts a
-        WHERE a.user_id IS NOT NULL
-        GROUP BY a.user_id
-        HAVING COUNT(*) > 1
-        "#
-    )
-    .fetch_all(a_db)
-    .await?;
-
-    let mut total = 0;
-    for user_id in users
-    {
-        total += match_transfers(a_db, user_id).await?;
-    }
-
-    Ok(total)
 }
 
 fn choose_pairs(a_candidates: &[Candidate]) -> Vec<(Uuid, Uuid)>

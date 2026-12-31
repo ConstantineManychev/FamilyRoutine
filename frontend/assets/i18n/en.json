@@ -630,7 +630,8 @@
     "list_settings": "List settings",
     "convert_switch": "Convert to one currency",
     "convert_switch_hint": "Amounts are converted at the NBU rate on the transaction day; the original amount stays alongside.",
-    "convert_currency": "Currency"
+    "convert_currency": "Currency",
+    "cancelled": "cancelled"
   },
   "items": {
     "title": "Goods and services",
@@ -1945,6 +1946,8 @@
       "type_expense": "Expense",
       "type_transfer_in": "Transfer in",
       "type_transfer_out": "Transfer out",
+      "type_cancelled_expense": "Cancelled expense",
+      "type_cancellation": "Cancellation",
       "pending": "pending",
       "discount": "Discount",
       "receipt_total": "Receipt total",

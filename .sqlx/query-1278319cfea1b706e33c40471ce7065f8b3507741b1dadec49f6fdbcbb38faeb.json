@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT c.id AS \"first!\", t.id AS \"second!\"\n        FROM receipts r\n        JOIN transactions c ON c.receipt_id = r.id AND c.source = 'receipt_cash'\n        JOIN accounts a ON a.user_id = r.owner_id\n        JOIN transactions t ON t.account_id = a.id\n        LEFT JOIN merchants rm ON rm.id = r.merchant_id\n        WHERE r.owner_id = $1 AND NOT r.is_bank_match_blocked\n          AND t.source = 'bank' AND t.amount < 0\n          AND t.receipt_id IS NULL AND t.transfer_id IS NULL AND t.reversal_id IS NULL\n          AND t.category IS DISTINCT FROM 'cash' AND t.category IS DISTINCT FROM 'transfer'\n          AND t.tx_ts BETWEEN r.receipt_ts - make_interval(days => $2) AND r.receipt_ts + make_interval(days => $2)\n          AND ((t.curr_id = r.curr_id AND t.amount = c.amount)\n               OR (t.curr_id <> r.curr_id AND t.op_curr_id = r.curr_id AND t.op_amount = c.amount))\n        ORDER BY\n            NOT (\n                (r.merchant_id IS NOT NULL AND r.merchant_id IS NOT DISTINCT FROM t.merchant_id)\n                OR position(\n                    lower(COALESCE(r.merchant_name, rm.name)) IN lower(COALESCE(t.counterparty, t.description, ''))\n                ) > 0\n            ),\n            ABS(EXTRACT(EPOCH FROM t.tx_ts - r.receipt_ts)),\n            r.id,\n            t.id\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "first!",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "second!",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Int4"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "1278319cfea1b706e33c40471ce7065f8b3507741b1dadec49f6fdbcbb38faeb"
+}

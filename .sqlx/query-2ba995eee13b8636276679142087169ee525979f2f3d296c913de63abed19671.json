@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE transactions t\n        SET receipt_id = $3,\n            note = COALESCE(t.note, c.note),\n            category = CASE WHEN c.is_category_locked THEN c.category ELSE t.category END,\n            is_category_locked = t.is_category_locked OR c.is_category_locked\n        FROM transactions c\n        WHERE t.id = $1 AND c.id = $2\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "2ba995eee13b8636276679142087169ee525979f2f3d296c913de63abed19671"
+}

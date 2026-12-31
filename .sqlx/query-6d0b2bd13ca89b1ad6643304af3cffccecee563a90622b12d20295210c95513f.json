@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            WITH link AS (SELECT uuid_generate_v4() AS id)\n            UPDATE transactions t\n            SET reversal_id = link.id, receipt_id = NULL\n            FROM link\n            WHERE t.id IN ($1, $2)\n            ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "6d0b2bd13ca89b1ad6643304af3cffccecee563a90622b12d20295210c95513f"
+}

@@ -551,6 +551,7 @@ class TxDto
   final String? receiptId;
   final bool isEditable;
   final bool isAutoTransfer;
+  final bool isCancelled;
   final String? peerAccountName;
   final double? peerAmount;
   final String? peerCurrCode;
@@ -588,6 +589,7 @@ class TxDto
     this.receiptId,
     required this.isEditable,
     this.isAutoTransfer = false,
+    this.isCancelled = false,
     this.peerAccountName,
     this.peerAmount,
     this.peerCurrCode,
@@ -636,6 +638,7 @@ class TxDto
         receiptId: aJson['receipt_id'] as String?,
         isEditable: aJson['is_editable'] as bool? ?? false,
         isAutoTransfer: aJson['is_auto_transfer'] as bool? ?? false,
+        isCancelled: aJson['is_cancelled'] as bool? ?? false,
         peerAccountName: aJson['peer_account_name'] as String?,
         peerAmount: parseDecimalOrNull(aJson['peer_amount']),
         peerCurrCode: aJson['peer_curr_code'] as String?,

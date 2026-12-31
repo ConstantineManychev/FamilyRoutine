@@ -55,6 +55,8 @@ const List<String> statementLabelKeys = [
   'type_expense',
   'type_transfer_in',
   'type_transfer_out',
+  'type_cancelled_expense',
+  'type_cancellation',
   'pending',
   'discount',
   'receipt_total',

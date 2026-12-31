@@ -630,7 +630,8 @@
     "list_settings": "Paramètres de la liste",
     "convert_switch": "Convertir en une seule devise",
     "convert_switch_hint": "Les montants sont convertis au taux de la BNU du jour de l’opération ; le montant d’origine reste affiché.",
-    "convert_currency": "Devise"
+    "convert_currency": "Devise",
+    "cancelled": "annulé"
   },
   "items": {
     "title": "Produits et services",
@@ -1945,6 +1946,8 @@
       "type_expense": "Dépense",
       "type_transfer_in": "Virement reçu",
       "type_transfer_out": "Virement émis",
+      "type_cancelled_expense": "Dépense annulée",
+      "type_cancellation": "Annulation",
       "pending": "en attente",
       "discount": "Remise",
       "receipt_total": "Total du ticket",

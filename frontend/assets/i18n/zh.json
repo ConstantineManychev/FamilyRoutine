@@ -630,7 +630,8 @@
     "list_settings": "列表设置",
     "convert_switch": "换算为同一币种",
     "convert_switch_hint": "金额按交易当日乌克兰国家银行汇率换算，原始金额同时显示。",
-    "convert_currency": "币种"
+    "convert_currency": "币种",
+    "cancelled": "已撤销"
   },
   "items": {
     "title": "商品和服务",
@@ -1945,6 +1946,8 @@
       "type_expense": "支出",
       "type_transfer_in": "转账（转入）",
       "type_transfer_out": "转账（转出）",
+      "type_cancelled_expense": "已撤销的支出",
+      "type_cancellation": "撤销",
       "pending": "处理中",
       "discount": "折扣",
       "receipt_total": "小票合计",

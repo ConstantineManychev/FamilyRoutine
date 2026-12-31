@@ -630,7 +630,8 @@
     "list_settings": "Listeneinstellungen",
     "convert_switch": "In eine Währung umrechnen",
     "convert_switch_hint": "Beträge werden zum NBU-Kurs des Buchungstags umgerechnet; der ursprüngliche Betrag bleibt daneben.",
-    "convert_currency": "Währung"
+    "convert_currency": "Währung",
+    "cancelled": "storniert"
   },
   "items": {
     "title": "Waren und Dienstleistungen",
@@ -1945,6 +1946,8 @@
       "type_expense": "Ausgabe",
       "type_transfer_in": "Umbuchung: Eingang",
       "type_transfer_out": "Umbuchung: Ausgang",
+      "type_cancelled_expense": "Stornierte Ausgabe",
+      "type_cancellation": "Stornierung",
       "pending": "ausstehend",
       "discount": "Rabatt",
       "receipt_total": "Bonsumme",

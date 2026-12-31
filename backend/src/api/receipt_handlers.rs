@@ -408,6 +408,7 @@ async fn save_receipt(
     };
     sync_receipt_stock(&mut tx, receipt_id, a_user_id, stock_target, paid_share).await?;
 
+    block_rematch_of_unlinked(&mut tx, receipt_id, &tx_ids).await?;
     let paid_total = link_transactions(&mut tx, receipt_id, a_user_id, a_req.curr_id, &tx_ids).await?;
     learn_merchant_places(&mut tx, a_user_id, receipt_id, place_id, place_addr_id).await?;
     let cash_amount = (items_total - discount - paid_total).max(Decimal::ZERO);
@@ -471,6 +472,64 @@ fn clean_items(a_items: &[SaveReceiptItemRequest]) -> Result<Vec<CleanItem>, Api
             })
         })
         .collect()
+}
+
+async fn block_rematch_of_unlinked(
+    a_conn: &mut PgConnection,
+    a_receipt_id: Uuid,
+    a_tx_ids: &[Uuid],
+) -> Result<(), ApiError>
+{
+    sqlx::query!(
+        r#"
+        UPDATE receipts SET is_bank_match_blocked = TRUE
+        WHERE id = $1 AND EXISTS (
+            SELECT 1 FROM transactions t
+            WHERE t.receipt_id = $1 AND t.source <> 'receipt_cash' AND NOT (t.id = ANY($2))
+        )
+        "#,
+        a_receipt_id,
+        a_tx_ids
+    )
+    .execute(&mut *a_conn)
+    .await?;
+    Ok(())
+}
+
+pub async fn resync_receipt_cash(a_conn: &mut PgConnection, a_receipt_id: Uuid) -> Result<(), ApiError>
+{
+    let receipt = sqlx::query!(
+        r#"
+        SELECT r.owner_id, r.cash_account_id, r.receipt_ts, r.merchant_name,
+               GREATEST(
+                   COALESCE((SELECT SUM(i.amount) FROM receipt_items i WHERE i.receipt_id = r.id), 0) - r.discount
+                   - COALESCE((
+                       SELECT SUM(CASE
+                           WHEN t.curr_id = r.curr_id THEN -t.amount
+                           WHEN t.op_curr_id = r.curr_id THEN -t.op_amount
+                       END)
+                       FROM transactions t
+                       WHERE t.receipt_id = r.id AND t.source <> 'receipt_cash'
+                   ), 0),
+                   0
+               ) AS "cash_amount!"
+        FROM receipts r
+        WHERE r.id = $1
+        "#,
+        a_receipt_id
+    )
+    .fetch_one(&mut *a_conn)
+    .await?;
+    sync_cash_payment(
+        a_conn,
+        a_receipt_id,
+        receipt.owner_id,
+        receipt.cash_account_id,
+        receipt.cash_amount,
+        receipt.receipt_ts,
+        receipt.merchant_name.as_deref(),
+    )
+    .await
 }
 
 async fn link_transactions(

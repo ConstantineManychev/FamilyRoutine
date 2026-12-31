@@ -4,6 +4,7 @@ pub mod enable_banking;
 pub mod fx;
 pub mod matching;
 pub mod monobank;
+pub mod reconcile;
 pub mod store;
 pub mod sync;
 
@@ -151,11 +152,9 @@ pub fn spawn_backfill(a_state: AppState)
             Err(err) => tracing::warn!("transaction categorization failed: {err:?}"),
         }
 
-        match matching::match_all(&a_state.db).await
+        if let Err(err) = reconcile::reconcile_all(&a_state.db).await
         {
-            Ok(0) => (),
-            Ok(count) => tracing::info!("linked {count} transfers between own accounts"),
-            Err(err) => tracing::warn!("transfer matching failed: {err:?}"),
+            tracing::warn!("bank reconciliation failed: {err:?}");
         }
     });
 }

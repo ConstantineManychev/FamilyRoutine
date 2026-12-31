@@ -88,6 +88,7 @@ pub async fn list_transactions(
             ) AS "is_merchant_linked!",
             CASE WHEN a.user_id IS DISTINCT FROM $1 THEN owner.first_name || ' ' || owner.last_name END AS account_owner_name,
             t.balance_doc_id,
+            t.reversal_id IS NOT NULL AS "is_cancelled!",
             NULL::numeric AS "converted_amount?",
             NULL::text AS "converted_curr_code?"
         FROM transactions t
@@ -127,7 +128,7 @@ pub async fn list_transactions(
         WHERE ($2::uuid IS NULL OR t.account_id = $2)
           AND ($3::timestamptz IS NULL OR t.tx_ts >= $3)
           AND ($4::timestamptz IS NULL OR t.tx_ts < $4)
-          AND (NOT $5 OR (t.receipt_id IS NULL AND t.source <> 'receipt_cash' AND t.amount < 0))
+          AND (NOT $5 OR (t.receipt_id IS NULL AND t.source <> 'receipt_cash' AND t.amount < 0 AND t.reversal_id IS NULL))
           AND ($6::text IS NULL
                OR t.description ILIKE $6 OR t.counterparty ILIKE $6 OR t.note ILIKE $6 OR m.name ILIKE $6
                OR pl.name ILIKE $6)
@@ -641,6 +642,7 @@ where
             ) AS "is_merchant_linked!",
             CASE WHEN a.user_id IS DISTINCT FROM $2 THEN owner.first_name || ' ' || owner.last_name END AS account_owner_name,
             t.balance_doc_id,
+            t.reversal_id IS NOT NULL AS "is_cancelled!",
             NULL::numeric AS "converted_amount?",
             NULL::text AS "converted_curr_code?"
         FROM transactions t

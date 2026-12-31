@@ -630,7 +630,8 @@
     "list_settings": "Настройки списка",
     "convert_switch": "Переводить в одну валюту",
     "convert_switch_hint": "Суммы операций пересчитываются по курсу НБУ на день операции; исходная сумма остаётся рядом.",
-    "convert_currency": "Валюта"
+    "convert_currency": "Валюта",
+    "cancelled": "отменено"
   },
   "items": {
     "title": "Товары и услуги",
@@ -1945,6 +1946,8 @@
       "type_expense": "Расход",
       "type_transfer_in": "Перевод: зачисление",
       "type_transfer_out": "Перевод: списание",
+      "type_cancelled_expense": "Расход отменён",
+      "type_cancellation": "Отмена расхода",
       "pending": "в обработке",
       "discount": "Скидка",
       "receipt_total": "Итого по чеку",

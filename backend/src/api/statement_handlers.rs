@@ -221,6 +221,7 @@ pub async fn finance_statement(
             t.is_pending,
             t.transfer_id,
             t.receipt_id,
+            t.reversal_id IS NOT NULL AS "is_cancelled!",
             peer.wallet AS "peer_wallet?",
             peer.amount AS "peer_amount?",
             peer.curr_code AS "peer_curr_code?"
@@ -291,6 +292,7 @@ pub async fn finance_statement(
                 title,
                 note,
                 is_pending: row.is_pending,
+                is_cancelled: row.is_cancelled,
                 transfer_id: row.transfer_id,
                 peer_wallet: row.peer_wallet,
                 peer_amount: row.peer_amount.map(|amount: Decimal| amount.abs()),

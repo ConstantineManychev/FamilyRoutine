@@ -630,7 +630,8 @@
     "list_settings": "リストの設定",
     "convert_switch": "1つの通貨に換算",
     "convert_switch_hint": "金額は取引日のウクライナ国立銀行レートで換算され、元の金額も併記されます。",
-    "convert_currency": "通貨"
+    "convert_currency": "通貨",
+    "cancelled": "取消済み"
   },
   "items": {
     "title": "商品とサービス",
@@ -1945,6 +1946,8 @@
       "type_expense": "支出",
       "type_transfer_in": "振替（入金）",
       "type_transfer_out": "振替（出金）",
+      "type_cancelled_expense": "取り消された支出",
+      "type_cancellation": "取消",
       "pending": "処理中",
       "discount": "割引",
       "receipt_total": "レシート合計",

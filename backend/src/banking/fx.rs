@@ -7,7 +7,7 @@ use rust_decimal::Decimal;
 use serde::Deserialize;
 use uuid::Uuid;
 
-use crate::banking::{matching, ProviderError};
+use crate::banking::{reconcile, ProviderError};
 use crate::domain::errors::ApiError;
 use crate::state::AppState;
 
@@ -207,7 +207,7 @@ pub async fn sync_rates(a_state: &AppState) -> Result<usize, ApiError>
     if fetched > 0
     {
         tracing::info!("loaded exchange rates for {fetched} days");
-        matching::match_all(&a_state.db).await?;
+        reconcile::reconcile_all(&a_state.db).await?;
     }
 
     Ok(fetched)

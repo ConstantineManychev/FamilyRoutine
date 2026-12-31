@@ -201,6 +201,7 @@ pub struct TxDto
     pub is_merchant_linked: bool,
     pub account_owner_name: Option<String>,
     pub balance_doc_id: Option<Uuid>,
+    pub is_cancelled: bool,
     pub converted_amount: Option<Decimal>,
     pub converted_curr_code: Option<String>,
 }

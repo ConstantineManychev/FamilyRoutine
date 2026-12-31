@@ -133,6 +133,7 @@ pub async fn cashflow(
             FROM transactions t
             JOIN account_viewers v ON v.account_id = t.account_id AND v.viewer_id = $1
             WHERE t.tx_ts >= $4 AND t.tx_ts < $5
+              AND t.reversal_id IS NULL
               AND ($6::uuid IS NULL OR t.account_id = $6)
               AND ($7 OR (t.tx_type <> 'transfer' AND NOT (t.source = 'bank' AND t.category IS NOT DISTINCT FROM 'cash')))
               AND ($9::uuid IS NULL OR t.account_id IN (SELECT id FROM accounts WHERE user_id = $9))
@@ -249,6 +250,7 @@ pub async fn categories(
             FROM transactions t
             JOIN account_viewers v ON v.account_id = t.account_id AND v.viewer_id = $1
             WHERE t.tx_ts >= $3 AND t.tx_ts < $4
+              AND t.reversal_id IS NULL
               AND ($5::uuid IS NULL OR t.account_id = $5)
               AND ($6 OR (t.tx_type <> 'transfer' AND NOT (t.source = 'bank' AND t.category IS NOT DISTINCT FROM 'cash')))
               AND ($8::uuid IS NULL OR t.account_id IN (SELECT id FROM accounts WHERE user_id = $8))
